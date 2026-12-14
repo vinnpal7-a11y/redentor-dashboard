@@ -130,6 +130,7 @@ footer{padding:14px 32px;border-top:1px solid #1a2550;font-size:11px;color:#8899
     <div style="font-size:12px;color:#c49a2a" id="last-updated"></div>
   </div>
 </header>
+<div id="prov-banner" style="display:none;background:#3a2a05;color:#f0c75e;border-bottom:1px solid #c49a2a;padding:10px 32px;font-size:12px"></div>
 
 <div class="tabs">
   <div class="tab active" onclick="showTab('semana')">Esta Semana</div>
@@ -374,35 +375,36 @@ function showTab(id){
 }
 
 // ── Data ─────────────────────────────────────────────────────────────
+const PROVISIONAL=''
 const SCHEDULE=[
-  {date:'2026-12-07',content:'Sermón — Un ángel no es un cupidito: es un ser imponente (8:00 AM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-07',content:'Sermón — «¿No sabes para quién trabajo yo?»: nosotros sí sabemos quién es nuestro Jefe (11:00 AM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-07',content:'Sermón — Si crees que tú encontraste a Cristo, estás equivocado (2:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-07',content:'Sermón — Cristo era galés: «porque cuando le hablo, me entiende» (5:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-07',content:'Story: Frase bíblica del lunes (Lucas 2:11) y story de la escuela',type:'story',platform:'IG',auto:false},
-  {date:'2026-12-08',content:'Escuela — «Vengo a hablarle del hijo de la virgen»: sabiduría para evangelizar (9:00 AM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-08',content:'Mini clip — ¿Qué es el don de palabra de sabiduría? Lo que no es y lo que sí es (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-08',content:'Carrusel: Escuela dominical (5 slides)',type:'carousel',platform:'IG',auto:false},
-  {date:'2026-12-09',content:'Escuela — La sabiduría que nos falta para guiar a nuestros hijos (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-09',content:'Story: Teaser del reel (con enlace al live)',type:'story',platform:'IG',auto:false},
-  {date:'2026-12-09',content:'Carrusel: Versículos de la semana (Lucas 1:69, Lucas 2:10-11, 1 Samuel 3:9, Hechos 4:13)',type:'carousel',platform:'IG',auto:false},
-  {date:'2026-12-10',content:'Sermón — Para mí el vivir es Cristo, y con Cristo nadie pierde (12:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-10',content:'Carrusel: Predicación — Los cánticos de la Navidad (7 slides)',type:'carousel',platform:'IG',auto:false},
-  {date:'2026-12-11',content:'Escuela — «¿Me llamaste?»: Samuel no sabía que era Dios quien le hablaba (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-12',content:'Escuela — Cuando no sabes qué hacer: Dios está dispuesto a decirte por dónde (10:00 AM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-12',content:'Escuela — No sé qué hacer: ¿para qué sirve el don de palabra de sabiduría? (4:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-12',content:'Carrusel: Frases de Gregorio Nacianceno, León Magno y Atanasio',type:'carousel',platform:'IG',auto:false},
-  {date:'2026-12-13',content:'Escuela — El más ignorante del concilio fue quien dio la solución (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
-  {date:'2026-12-13',content:'Story: Invitación al servicio dominical',type:'story',platform:'IG',auto:false},
+  {date:'2026-12-14',content:'Sermón — «No es del diablo, es mío»: el meme del arbolito y el centro de la Navidad (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-14',content:'Story: Frase bíblica del lunes (1 Pedro 2:7) y story de la escuela (Jeremías 33:3)',type:'story',platform:'IG',auto:false},
+  {date:'2026-12-15',content:'Escuela — «Cinco maridos has tenido»: así supo Jesús lo que nadie podía saber de la samaritana (9:00 AM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-15',content:'Mini clip animado — ¿Se puede aprender una palabra de ciencia? (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-15',content:'Carrusel: Escuela dominical — palabra de ciencia (4 frases)',type:'carousel',platform:'IG',auto:false},
+  {date:'2026-12-16',content:'Sermón — No necesitas saberte ni un villancico para celebrar la Navidad como Dios manda (9:00 AM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-16',content:'Escuela — «Le dan palabra a medio mundo»: Jeremías se quedó callado porque Dios no le había hablado (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-16',content:'Story: Teaser del reel (con enlace al live)',type:'story',platform:'IG',auto:false},
+  {date:'2026-12-16',content:'Carrusel: Versículos de la semana (1 Pedro 2:6-7, Juan 6:67-68, Colosenses 3:23-24, 2 Reyes 6:16-17)',type:'carousel',platform:'IG',auto:false},
+  {date:'2026-12-17',content:'Sermón — «Lo tengo por estiércol»: la motivación de Pablo y la nuestra (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-17',content:'Sermón — Nos pueden quitar todo, menos a Cristo (5:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-17',content:'Carrusel: Predicación — La Navidad diferente (7 slides)',type:'carousel',platform:'IG',auto:false},
+  {date:'2026-12-18',content:'Escuela — Si hubieras sido Pedro, ¿qué habrías hecho con la ofrenda de Ananías? (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-18',content:'Sermón — Cuando un cristiano se aleja, no se convierte a ninguna otra religión (5:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-19',content:'Escuela — «¿De dónde vienes, Giezi?»: Eliseo lo vio todo (10:00 AM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-19',content:'Sermón — Un hueco en forma de Dios que solo Dios puede llenar (4:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-19',content:'Carrusel: Frases de Jerónimo, Cipriano de Cartago, Clemente de Alejandría y Justino Mártir',type:'carousel',platform:'IG',auto:false},
+  {date:'2026-12-20',content:'Escuela — Eliseo y el ejército que nadie veía (1:00 PM)',type:'reel',platform:'IG + FB + YT',auto:true},
+  {date:'2026-12-20',content:'Story: Invitación al servicio dominical',type:'story',platform:'IG',auto:false},
 ]
 const MANUAL=[
   {day:'Lunes',time:'9:00 AM',desc:'Subir Story bíblica (story_lunes.jpg) y story de la escuela (escuela_story_lunes.jpg)',key:'mon-story'},
-  {day:'Lunes',time:'9:15 AM',desc:'Cambiar el link de la bio de Instagram a https://youtube.com/live/X9kiWmDJLU4?feature=share',key:'mon-bio'},
+  {day:'Lunes',time:'9:15 AM',desc:'Cambiar el link de la bio de Instagram a https://youtube.com/live/exajJG0T_0E?feature=share',key:'mon-bio'},
   {day:'Martes',time:'1:00 PM',desc:'Publicar Carrusel escuela dominical (carrusel_escuela)',key:'tue-carousel'},
   {day:'Miércoles',time:'12:30 PM',desc:'Subir Story teaser antes del Reel (story_miercoles.jpg y escuela_story_miercoles.jpg) con sticker de enlace al live',key:'wed-story'},
   {day:'Miércoles',time:'1:00 PM',desc:'Publicar Carrusel versículos (carrusel_versiculos)',key:'wed-carousel'},
   {day:'Jueves',time:'1:00 PM',desc:'Publicar Carrusel predicación — 7 slides esta semana (carrusel_predica)',key:'thu-carousel'},
-  {day:'Sábado',time:'10:00 AM',desc:'Publicar Carrusel frases de Gregorio Nacianceno, León Magno y Atanasio (carrusel_frases)',key:'sat-carousel'},
+  {day:'Sábado',time:'10:00 AM',desc:'Publicar Carrusel frases de Jerónimo, Cipriano de Cartago, Clemente de Alejandría y Justino Mártir (carrusel_frases)',key:'sat-carousel'},
   {day:'Domingo',time:'8:30 AM',desc:'Subir Story invitación al servicio (story_domingo.jpg)',key:'sun-story'},
 ]
 const OBJECTIVES={yt:{target:150,label:'subs/mes'},ig:{target:175,label:'seg/mes'},fb:{target:400,label:'fans/mes'}}
@@ -869,6 +871,7 @@ const LIVE_HISTORY = [{"date": "2026-06-01", "ig_followers": 259, "fb_fans": 764
 /* HISTORY_END */
 // Init stats on load
 document.getElementById('week-label').textContent=getWeekRange();
+if(typeof PROVISIONAL!=='undefined'&&PROVISIONAL){const pb=document.getElementById('prov-banner');pb.textContent=PROVISIONAL;pb.style.display='block'}
 document.getElementById('last-updated').textContent=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
 buildCalendar(); buildSchedule();
 loadChecklist();   // carga checklist desde GitHub (sincronizado en todos los dispositivos)
